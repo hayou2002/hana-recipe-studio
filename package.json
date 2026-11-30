@@ -5,9 +5,6 @@
   "type": "module",
   "description": "Hana recipe visualizer, organizer, favorites and reference panel",
   "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "check": "node --check index.js",
-    "audit:static": "node scripts/audit-previews.mjs --report .preview-audit/health-static.json",
-    "audit:rendered": "node scripts/audit-rendered-previews.mjs"
+    "check": "node --check index.js"
   }
 }

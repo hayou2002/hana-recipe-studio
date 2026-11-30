@@ -10,3 +10,9 @@ Thumbs.db
 # Generated preview audits and accidental shell artifacts
 .preview-audit/
 r*innerWidth*
+
+# Local-only development scaffolding
+test/
+tests/
+scripts/
+dist/
