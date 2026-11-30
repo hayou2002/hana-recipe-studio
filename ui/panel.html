@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配方工坊</title>
+    <link rel="stylesheet" href="./assets/hana-card.css" />
+    <link rel="stylesheet" href="./assets/panel.css?v=0.2.12" />
+  </head>
+  <body>
+    <main id="app" class="card" aria-label="配方工坊">
+      <header class="card-head">
+        <div class="identity">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4.5h9l5 5v10H5z" />
+              <path d="M14 4.5v5h5M8 13h8M8 16.5h5" />
+              <path d="M18.5 3.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7Z" />
+            </svg>
+          </span>
+          <div class="identity-copy">
+            <div class="title-line">
+              <h1>配方工坊</h1>
+              <span id="statusDot" class="status-dot" data-tone="busy" aria-hidden="true"></span>
+            </div>
+            <p id="summary" class="summary">正在读取配方库...</p>
+          </div>
+        </div>
+        <div class="head-tools">
+          <button id="skillBtn" class="icon-text-button" type="button" title="复制「万物转配方」指令">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+              <path d="M7.5 7.5l2.2 2.2M14.3 14.3l2.2 2.2M16.5 7.5l-2.2 2.2M9.7 14.3l-2.2 2.2" />
+              <circle cx="12" cy="12" r="2.6" />
+            </svg>
+            转配方
+          </button>
+          <button id="organizeBtn" class="icon-text-button" type="button" title="整理选中配方;未选中则整理当前列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h10M4 12h16M4 17h8" />
+              <path d="M18 5.5l1.2 2.8L22 9.5l-2.8 1.2L18 13.5l-1.2-2.8L14 9.5l2.8-1.2L18 5.5Z" />
+            </svg>
+            整理
+          </button>
+          <button id="settingsBtn" class="refresh-button" type="button" aria-label="详情与布局设置" title="详情与布局设置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.5 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.5-2-1.5c.1-.4.1-.8.1-1.2Z" />
+            </svg>
+          </button>
+          <button id="categoryManageBtn" class="refresh-button" type="button" aria-label="分类管理" title="分类管理">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h7M4 12h10M4 17h5" />
+              <path d="M15 6.5h4.5M17.25 4.5v4" />
+              <circle cx="17.5" cy="14.5" r="3" />
+            </svg>
+          </button>
+          <button id="refreshBtn" class="refresh-button" type="button" aria-label="刷新配方库">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.6 6" />
+              <path d="M20 5v6h-6" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="organizeProgress" class="organize-progress" role="progressbar" aria-label="整理进度" aria-valuemin="0" aria-valuemax="100" hidden>
+        <span id="organizeProgressFill"></span>
+      </div>
+
+      <section id="settingsPopover" class="settings-popover" aria-label="详情与布局设置" hidden>
+        <header class="settings-head">
+          <strong>详情与布局</strong>
+          <button id="settingsCloseBtn" class="settings-close" type="button" aria-label="关闭设置">×</button>
+        </header>
+        <div id="settingsPreview" class="settings-preview" data-mode="float" aria-hidden="true">
+          <span class="settings-preview-page"></span>
+          <span class="settings-preview-detail"></span>
+        </div>
+        <label class="setting-row">
+          <span>配方详情</span>
+          <select id="detailMode">
+            <option value="float">浮窗</option>
+            <option value="right">钉在右侧</option>
+          </select>
+        </label>
+        <label id="floatWidthRow" class="setting-row setting-range">
+          <span>浮窗宽度</span>
+          <input id="floatWidth" type="range" min="560" max="1200" step="20" value="820" />
+          <output id="floatWidthValue">820px</output>
+        </label>
+        <label id="floatHeightRow" class="setting-row setting-range">
+          <span>浮窗高度</span>
+          <input id="floatHeight" type="range" min="56" max="96" step="2" value="86" />
+          <output id="floatHeightValue">86vh</output>
+        </label>
+        <p class="settings-note">右侧钉住会把详情贴在页面右边,方便一边看列表一边看大图;窄窗口自动切回浮窗。</p>
+        <p class="settings-note">分类按主要用途判断:交互 → 对比 → 数据 → 流程 → 图像 → 配色 → 版式 → 资料。</p>
+      </section>
+
+      <section id="categoryPopover" class="category-popover" aria-label="分类管理" hidden>
+        <header class="settings-head">
+          <strong>分类管理</strong>
+          <button id="categoryCloseBtn" class="settings-close" type="button" aria-label="关闭分类管理">×</button>
+        </header>
+        <p class="settings-note">拖动行调整分类顺序。解散后配方回到「其他」；内置分类可在「已解散」里恢复。</p>
+        <div id="categoryManagerList" class="category-manager-list"></div>
+        <form id="categoryAddForm" class="category-add-form">
+          <input id="categoryAddInput" type="text" maxlength="24" placeholder="新建分类名称" autocomplete="off" />
+          <button class="button small primary" type="submit">添加</button>
+        </form>
+      </section>
+
+      <div class="card-scroll">
+        <p id="banner" class="banner" role="status" hidden></p>
+
+        <section class="stat-strip" aria-label="配方库概览">
+          <div class="stat"><span>配方</span><strong id="statItems">—</strong></div>
+          <div class="stat"><span>配方包</span><strong id="statPackages">—</strong></div>
+          <div class="stat"><span>收藏</span><strong id="statFavs">—</strong></div>
+          <div class="stat"><span>待修复</span><strong id="statIssues">—</strong></div>
+        </section>
+
+        <section class="toolbar" aria-label="搜索和筛选">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+            </span>
+            <input id="searchInput" type="search" placeholder="搜索名称、标签或模板..." autocomplete="off" spellcheck="false" />
+          </label>
+          <select id="packageFilter" class="compact-select" aria-label="按配方包筛选">
+            <option value="">全部配方包</option>
+          </select>
+        </section>
+
+        <div class="filter-row" aria-label="配方筛选">
+          <div id="filterChips" class="chips"></div>
+          <button id="selectAllBtn" class="select-all-button" type="button">全选</button>
+          <div class="filter-spacer"></div>
+          <span id="visibleCount" class="count-note">—</span>
+        </div>
+        <div id="categoryChips" class="category-chips" aria-label="按分类筛选"></div>
+
+        <div id="selectionBar" class="selection-bar" hidden>
+          <span id="selectionText">已选 0 个</span>
+          <div class="selection-actions">
+            <button id="selectFavoriteBtn" class="button small ghost" type="button">收藏</button>
+            <button id="selectMoveBtn" class="button small ghost" type="button">移动分类</button>
+            <button id="selectRepairBtn" class="button small ghost" type="button">修复预览</button>
+            <button id="copyRefsBtn" class="button small primary" type="button">复制引用</button>
+            <button id="clearSelectionBtn" class="link-button" type="button">取消选择</button>
+          </div>
+        </div>
+
+        <div id="loadingState" class="loading-grid" aria-live="polite">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <section id="gallery" class="gallery" aria-label="配方列表" hidden></section>
+        <div id="emptyState" class="empty-state" hidden>
+          <strong>还没有可选配方</strong>
+          <span>确认 Hana 配方目录里已有配方包,然后点右上角刷新。</span>
+        </div>
+        <div id="moreRow" class="more-row" hidden>
+          <button id="moreBtn" class="button ghost" type="button">再显示一些</button>
+        </div>
+        <p class="card-foot">配方只读,编辑的是工坊里的名称、分类与偏好;原文件不会被改写。</p>
+      </div>
+    </main>
+
+    <div id="detailLayer" class="detail-layer" hidden>
+      <section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <header class="detail-head">
+          <button id="detailBackBtn" class="detail-back" type="button" aria-label="返回配方列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 5-7 7 7 7" />
+            </svg>
+            返回
+          </button>
+          <div class="detail-title-wrap">
+            <h2 id="detailTitle">配方详情</h2>
+            <span id="detailPackage" class="detail-package"></span>
+          </div>
+          <button id="detailFavBtn" class="detail-star" type="button" aria-pressed="false" title="收藏配方">★</button>
+        </header>
+        <div class="detail-scroll">
+          <div class="detail-preview-wrap">
+            <iframe id="detailPreview" title="配方预览" sandbox="allow-scripts"></iframe>
+            <div id="detailPreviewState" class="preview-state" hidden>预览加载中...</div>
+          </div>
+          <div class="detail-actions">
+            <button id="detailCopyBtn" class="button primary" type="button">复制引用</button>
+            <button id="detailOrganizeBtn" class="button ghost" type="button">AI 整理</button>
+            <button id="detailRepairBtn" class="button ghost" type="button">切换原始预览</button>
+            <button id="detailOpenBtn" class="button ghost" type="button">放大预览</button>
+          </div>
+          <div id="detailIssues" class="issue-list" hidden></div>
+
+          <form id="detailForm" class="detail-form">
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-title">显示名称</span>
+                <input id="editName" type="text" maxlength="120" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field-title">分类标签</span>
+                <select id="editCategory"></select>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-title">一句话说明</span>
+              <textarea id="editDescription" rows="2" maxlength="500"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-title">标签</span>
+              <input id="editTags" type="text" maxlength="240" placeholder="用逗号分隔,例如:周报, 数据, 极简" />
+            </label>
+            <label class="field">
+              <span class="field-title">收藏备注</span>
+              <input id="editFavNote" type="text" maxlength="300" placeholder="什么时候优先用它" />
+            </label>
+            <div class="detail-readonly">
+              <span>模板</span>
+              <code id="detailTemplate"></code>
+            </div>
+            <div class="detail-readonly">
+              <span>必填字段</span>
+              <code id="detailFields"></code>
+            </div>
+            <div class="form-actions">
+              <span id="detailSaveHint" class="hint"></span>
+              <span class="form-spacer"></span>
+              <button id="detailSaveBtn" class="button primary" type="submit">保存整理</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <div id="bigPreview" class="big-preview" hidden>
+      <div class="big-preview-panel">
+        <button id="bigPreviewClose" class="big-preview-close" type="button" aria-label="关闭大图预览">×</button>
+        <iframe id="bigPreviewFrame" title="配方完整预览" sandbox="allow-scripts"></iframe>
+      </div>
+    </div>
+
+    <div id="confirmLayer" class="confirm-layer" hidden>
+      <section class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <header class="settings-head">
+          <strong id="confirmTitle">确认操作</strong>
+          <button id="confirmCloseBtn" class="settings-close" type="button" aria-label="取消">×</button>
+        </header>
+        <p id="confirmBody" class="confirm-body"></p>
+        <footer class="confirm-actions">
+          <button id="confirmCancel" class="button small ghost" type="button">取消</button>
+          <button id="confirmOk" class="button small danger" type="button">确认</button>
+        </footer>
+      </section>
+    </div>
+
+    <script type="module" src="./assets/panel.js?v=0.2.12"></script>
+  </body>
+</html>

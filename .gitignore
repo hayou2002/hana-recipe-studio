@@ -1,0 +1,12 @@
+node_modules/
+**/node_modules/
+*.log
+*.tmp
+*.zip
+*.bak
+.DS_Store
+Thumbs.db
+
+# Generated preview audits and accidental shell artifacts
+.preview-audit/
+r*innerWidth*
