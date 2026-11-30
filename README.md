@@ -4,7 +4,7 @@
 
 # 配方工坊
 
-Hana v2 扩展 App · `recipe-studio` · 0.2.12
+Hana v2 扩展 App · `recipe-studio` · 0.0.1
 
 把 Hana 配方库变成一整页可预览、可整理、可收藏、可引用的设计资产面板。它直接打开在 Hana 主内容区里，用缩略卡片浏览配方，再把选中的模板交给网页、卡片或前端设计任务。
 
@@ -12,7 +12,7 @@ Hana v2 扩展 App · `recipe-studio` · 0.2.12
 
 ## 安装
 
-1. 打开 Latest Release，下载 `recipe-studio-0.2.12.zip`。
+1. 打开 Latest Release，下载 `recipe-studio-0.0.1.zip`。
 2. 在 Hana 的扩展安装入口选择这个 zip，完成本地安装。
 3. 从「卡片中心 → 应用」或左侧「配方工坊」打开面板。
 
