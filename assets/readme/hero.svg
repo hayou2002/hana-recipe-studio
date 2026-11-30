@@ -1,23 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">配方工坊：把 Hana 配方库变成可预览、可整理、可收藏的设计资产</title>
-  <desc id="hero-desc">左侧为配方工坊名称与能力摘要，右侧是 App 的配方画廊界面，展示暗黑科技、便签流程、冰岛便签和成绩证书四种配方卡片。</desc>
+  <title id="hero-title">配方工坊：读取本机 Hana 配方库，预览、整理、收藏并引用设计资产</title>
+  <desc id="hero-desc">左侧说明配方工坊只读取用户本机的 Hana 配方库，不改写源文件；右侧是通用配方画廊界面，以交互卡片、流程与指引、资料与凭证、版式与构图四类版式示意浏览本机配方。</desc>
 
   <defs>
     <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.2" fill="#D8D0C1" opacity="0.42"/>
     </pattern>
-    <linearGradient id="dark-preview" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#161923"/>
-      <stop offset="1" stop-color="#252137"/>
-    </linearGradient>
-    <linearGradient id="iceland-preview" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9CC7D2"/>
-      <stop offset="0.55" stop-color="#DCE7DC"/>
-      <stop offset="1" stop-color="#6B8676"/>
-    </linearGradient>
-    <linearGradient id="gold-preview" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F7E6AE"/>
-      <stop offset="1" stop-color="#FFF9E7"/>
+    <linearGradient id="paper-wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F4EFE5"/>
     </linearGradient>
     <clipPath id="app-clip">
       <rect x="666" y="38" width="490" height="392" rx="20"/>
@@ -29,27 +20,29 @@
   <path d="M0 408C222 356 300 376 510 414C708 450 940 430 1200 372V460H0Z" fill="#EEE7DA" opacity="0.72"/>
 
   <g transform="translate(62 58)">
-    <rect x="0" y="0" width="330" height="32" rx="16" fill="#E7ECE5"/>
+    <rect x="0" y="0" width="236" height="32" rx="16" fill="#E7ECE5"/>
     <circle cx="18" cy="16" r="4.5" fill="#2F5D50"/>
-    <text x="32" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="650" letter-spacing="1.8" fill="#2F5D50">HANA V2 APP · RECIPE STUDIO</text>
+    <text x="32" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="650" letter-spacing="1.5" fill="#2F5D50">HANA V2 APP · 本机配方</text>
 
     <text x="0" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="62" font-weight="760" letter-spacing="-1.6" fill="#2B2822">配方工坊</text>
-    <text x="0" y="151" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="27" font-weight="520" fill="#47423B">把 Hana 配方库变成</text>
-    <text x="0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="27" font-weight="520" fill="#47423B">可预览、可整理、可收藏的设计资产</text>
-    <text x="0" y="225" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" fill="#777064">浏览模板缩略图，补中文说明与用途分类，再把选中的配方交给 Agent。</text>
+    <text x="0" y="151" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="27" font-weight="520" fill="#47423B">把你本机的 Hana 配方库</text>
+    <text x="0" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="27" font-weight="520" fill="#47423B">变成可预览、可整理的设计资产</text>
+    <text x="0" y="225" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" fill="#777064">不改写源文件，分类、收藏和引用都留在你自己的工坊里。</text>
 
-    <g transform="translate(0 270)">
-      <rect width="112" height="42" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
-      <text x="14" y="26" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#777064">配方</text>
-      <text x="98" y="26" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" font-weight="700" fill="#2F5D50">126</text>
+    <g transform="translate(0 268)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="600" fill="#403B34">
+      <rect width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
+      <path d="M17 17h10l4 4v10H17z" fill="none" stroke="#2F5D50" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M27 17v4h4" fill="none" stroke="#2F5D50" stroke-width="1.2" stroke-linejoin="round"/>
+      <text x="42" y="27" fill="#403B34">本机读取</text>
 
-      <rect x="124" width="112" height="42" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
-      <text x="138" y="26" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#777064">配方包</text>
-      <text x="222" y="26" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" font-weight="700" fill="#2F5D50">11</text>
+      <rect x="170" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
+      <rect x="187" y="19" width="11" height="9" rx="2" fill="none" stroke="#2F5D50" stroke-width="1.5"/>
+      <path d="M190 19v-3a2.5 2.5 0 0 1 5 0v3" fill="none" stroke="#2F5D50" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="212" y="27" fill="#403B34">源文件只读</text>
 
-      <rect x="248" width="112" height="42" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
-      <text x="262" y="26" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#777064">分类</text>
-      <text x="346" y="26" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="17" font-weight="700" fill="#2F5D50">9</text>
+      <rect x="340" width="158" height="44" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
+      <path d="m363 15 3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6-4.5-4.5 6-1z" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="382" y="27" fill="#403B34">收藏与引用</text>
     </g>
 
     <text x="0" y="358" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#8A8377">预览 · 整理 · 收藏 · 引用</text>
@@ -63,7 +56,7 @@
     <path d="M706 63v5h5M699 72h7M699 75h4" fill="none" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round"/>
     <text x="732" y="75" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#2B2822">配方工坊</text>
     <circle cx="856" cy="66" r="5" fill="#2F5D50"/>
-    <text x="868" y="71" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#777064">126 个配方</text>
+    <text x="868" y="71" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#777064">本地配方库</text>
     <g transform="translate(1010 59)" fill="none" stroke="#777064" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 7h14M1 13h10"/>
       <circle cx="13" cy="7" r="2.4" fill="#FFFDF8"/>
@@ -79,64 +72,72 @@
     <text x="728" y="128" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#958E82">搜索名称、标签或模板…</text>
 
     <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="600">
-      <rect x="688" y="154" width="82" height="26" rx="13" fill="#2F5D50"/>
-      <text x="701" y="171" fill="#FFFDF8">全部 126</text>
-      <rect x="778" y="154" width="102" height="26" rx="13" fill="#FFFDF8" stroke="#DAD2C5"/>
-      <text x="791" y="171" fill="#5D574E">交互卡片 36</text>
-      <rect x="888" y="154" width="116" height="26" rx="13" fill="#FFFDF8" stroke="#DAD2C5"/>
-      <text x="901" y="171" fill="#5D574E">配色与风格 25</text>
-      <rect x="1012" y="154" width="80" height="26" rx="13" fill="#FFFDF8" stroke="#DAD2C5"/>
-      <text x="1025" y="171" fill="#5D574E">版式 26</text>
+      <rect x="688" y="154" width="92" height="26" rx="13" fill="#2F5D50"/>
+      <text x="701" y="171" fill="#FFFDF8">全部配方</text>
+      <rect x="788" y="154" width="92" height="26" rx="13" fill="#FFFDF8" stroke="#DAD2C5"/>
+      <text x="801" y="171" fill="#5D574E">分类筛选</text>
+      <rect x="888" y="154" width="62" height="26" rx="13" fill="#FFFDF8" stroke="#DAD2C5"/>
+      <text x="901" y="171" fill="#5D574E">收藏</text>
+      <rect x="958" y="154" width="88" height="26" rx="13" fill="#FFFDF8" stroke="#DAD2C5"/>
+      <text x="971" y="171" fill="#5D574E">预览问题</text>
     </g>
 
     <g transform="translate(688 196)">
       <rect width="216" height="102" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
-      <rect x="8" y="8" width="200" height="64" rx="8" fill="url(#dark-preview)"/>
-      <path d="M18 58h180M18 48h180M18 38h180M18 28h180" stroke="#4D57A8" stroke-width="0.8" opacity="0.28"/>
-      <text x="22" y="31" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#E7E8FF">暗色科技</text>
-      <text x="22" y="49" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9" fill="#A7B4E8">HUD OVERLAY · BUILD 2026.10</text>
-      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">暗黑科技（B-01）</text>
-      <rect x="157" y="9" width="50" height="18" rx="9" fill="#EFE8F4"/>
-      <text x="166" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#6C4B8A">配色</text>
+      <rect x="8" y="8" width="200" height="64" rx="8" fill="url(#paper-wash)"/>
+      <rect x="24" y="23" width="74" height="9" rx="4" fill="#B9D2C8"/>
+      <rect x="24" y="39" width="112" height="6" rx="3" fill="#DFE5DD"/>
+      <rect x="24" y="51" width="88" height="6" rx="3" fill="#E7EAE3"/>
+      <rect x="145" y="21" width="44" height="22" rx="11" fill="#2F5D50"/>
+      <circle cx="176" cy="32" r="6" fill="#FFFDF8"/>
+      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">交互卡片</text>
+      <text x="80" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8A8377">按钮与状态</text>
+      <rect x="164" y="9" width="43" height="18" rx="9" fill="#E8F0EA"/>
+      <text x="173" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#2F5D50">交互</text>
     </g>
 
     <g transform="translate(918 196)">
       <rect width="216" height="102" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
       <rect x="8" y="8" width="200" height="64" rx="8" fill="#FBF3DD"/>
-      <rect x="18" y="20" width="52" height="28" rx="3" fill="#F2C7C7" transform="rotate(-4 44 34)"/>
-      <rect x="82" y="14" width="52" height="28" rx="3" fill="#F5E39B" transform="rotate(3 108 28)"/>
-      <rect x="146" y="26" width="52" height="28" rx="3" fill="#B6D9D0" transform="rotate(-2 172 40)"/>
-      <path d="M68 35C78 24 88 24 96 30M132 28C142 18 152 20 160 29M116 50C128 42 138 43 148 51" fill="none" stroke="#9D7F65" stroke-width="1.8" stroke-linecap="round"/>
-      <text x="20" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5D574E">选风格</text>
-      <text x="84" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5D574E">搭骨架</text>
-      <text x="148" y="66" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5D574E">加细节</text>
-      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">便签纸流程（P-14）</text>
-      <rect x="176" y="9" width="34" height="18" rx="9" fill="#E6F0EA"/>
-      <text x="184" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#39705F">流程</text>
+      <circle cx="37" cy="32" r="10" fill="#E7C578"/>
+      <text x="37" y="37" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700" fill="#5E4617">1</text>
+      <path d="M52 32h24" stroke="#B59B68" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="105" cy="32" r="10" fill="#D9B866"/>
+      <text x="105" y="37" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700" fill="#5E4617">2</text>
+      <path d="M120 32h24" stroke="#B59B68" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="173" cy="32" r="10" fill="#C49B45"/>
+      <text x="173" y="37" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" font-weight="700" fill="#FFFDF8">3</text>
+      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">流程与指引</text>
+      <text x="92" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8A8377">步骤与顺序</text>
+      <rect x="164" y="9" width="43" height="18" rx="9" fill="#F3E9C8"/>
+      <text x="173" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#7A5B18">流程</text>
     </g>
 
     <g transform="translate(688 311)">
       <rect width="216" height="102" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
-      <rect x="8" y="8" width="200" height="64" rx="8" fill="url(#iceland-preview)"/>
-      <path d="M8 64L55 33L94 55L132 26L208 62V72H8Z" fill="#4E6D62" opacity="0.72"/>
-      <path d="M90 24C96 15 109 12 119 20" fill="none" stroke="#F9FCFB" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
-      <rect x="26" y="18" width="90" height="24" rx="6" fill="#FFFDF8" opacity="0.9"/>
-      <text x="36" y="34" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#35483E">Iceland note</text>
-      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">冰岛便签</text>
-      <rect x="181" y="9" width="29" height="18" rx="9" fill="#E8F0EA"/>
-      <text x="189" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#2F5D50">交互</text>
+      <rect x="8" y="8" width="200" height="64" rx="8" fill="#FAF7EE"/>
+      <rect x="26" y="18" width="100" height="7" rx="3.5" fill="#B8A98E"/>
+      <rect x="26" y="32" width="148" height="5" rx="2.5" fill="#DDD6C9"/>
+      <rect x="26" y="43" width="128" height="5" rx="2.5" fill="#E4DED2"/>
+      <rect x="26" y="54" width="92" height="5" rx="2.5" fill="#E4DED2"/>
+      <circle cx="177" cy="48" r="13" fill="none" stroke="#B59B68" stroke-width="1.2"/>
+      <circle cx="177" cy="48" r="8" fill="none" stroke="#B59B68" stroke-width="0.8"/>
+      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">资料与凭证</text>
+      <text x="92" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8A8377">资料与备注</text>
+      <rect x="164" y="9" width="43" height="18" rx="9" fill="#EEE9DF"/>
+      <text x="173" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#66563D">资料</text>
     </g>
 
     <g transform="translate(918 311)">
       <rect width="216" height="102" rx="12" fill="#FFFDF8" stroke="#DDD5C8"/>
-      <rect x="8" y="8" width="200" height="64" rx="8" fill="url(#gold-preview)" stroke="#DFC56B"/>
-      <rect x="18" y="18" width="180" height="44" rx="4" fill="none" stroke="#B58A2A" stroke-width="1.2"/>
-      <text x="108" y="42" text-anchor="middle" font-family="Georgia,'Songti SC',serif" font-size="16" font-weight="700" fill="#7F5E16">STYLE MASTER</text>
-      <path d="M78 50h60M98 57h20" stroke="#B58A2A" stroke-width="1" opacity="0.7"/>
-      <circle cx="108" cy="34" r="17" fill="none" stroke="#D9A441" stroke-width="1" opacity="0.45"/>
-      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">成绩证书（P-18）</text>
-      <rect x="176" y="9" width="34" height="18" rx="9" fill="#EEE9DF"/>
-      <text x="184" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#66563D">凭证</text>
+      <rect x="8" y="8" width="200" height="64" rx="8" fill="#F0EEE8"/>
+      <rect x="22" y="18" width="76" height="44" rx="4" fill="#D6D2C7"/>
+      <path d="M108 18h80M108 30h55M108 42h72M108 54h42" stroke="#BBB5A8" stroke-width="4" stroke-linecap="round"/>
+      <rect x="170" y="50" width="18" height="12" rx="2" fill="#D9A441" opacity="0.72"/>
+      <text x="12" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="650" fill="#2B2822">版式与构图</text>
+      <text x="92" y="91" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#8A8377">版式与留白</text>
+      <rect x="164" y="9" width="43" height="18" rx="9" fill="#ECE8DE"/>
+      <text x="173" y="22" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#474139">版式</text>
     </g>
   </g>
 </svg>
