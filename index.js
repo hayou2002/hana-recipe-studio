@@ -7,6 +7,7 @@ import { createRecipeWorker } from "./lib/recipe-worker-client.js";
 import { addCategory, createPreferencesStore, mergeCatalog, mergeItem, migratePreferences, orderedCategoryList, removeCategory, renameCategory, reorderCategories, restoreCategory, setFavorite, setOrganized } from "./lib/store.js";
 import { aiOrganize, localOrganize } from "./lib/organize.js";
 import { buildReferenceMarkdown, buildToolRecipe } from "./lib/reference.js";
+import { formatRecommendation, normalizeKind, recommendRecipes } from "./lib/recommend.js";
 
 export const name = "recipe-studio";
 
@@ -161,11 +162,13 @@ async function organizeItems(sdk, store, ids, mode) {
 function filterForTool(items, args) {
   const query = String(args?.query || "").trim().toLowerCase();
   const category = String(args?.category || "").trim();
+  const type = normalizeKind(args?.type);
   const favoritesOnly = args?.favoritesOnly === true;
   const limit = Math.max(1, Math.min(Number(args?.limit) || 30, 80));
   return items
     .filter((item) => !favoritesOnly || item.favorite)
     .filter((item) => !category || item.category === category)
+    .filter((item) => !type || (item.recipeType || "visual") === type)
     .filter((item) => {
       if (!query) return true;
       return [
@@ -175,6 +178,7 @@ function filterForTool(items, args) {
         item.packageName,
         item.packageId,
         item.templatePath,
+        ...(item.keywords || []),
         ...(item.tags || []),
       ].join(" ").toLowerCase().includes(query);
     })
@@ -476,6 +480,7 @@ export default defineApp(async (sdk) => {
       properties: {
         query: { type: "string", description: "按名称、标签、配方包或模板路径搜索。" },
         category: { type: "string", description: "只看一个分类;可用内置分类或用户在配方工坊创建的自定义分类。" },
+        type: { type: "string", enum: ["visual", "structure"], description: "visual 是视觉与界面配方;structure 是架构、数据流、时序、ER 等结构型配方。" },
         favoritesOnly: { type: "boolean", description: "只返回已收藏的偏好配方。" },
         limit: { type: "integer", minimum: 1, maximum: 80, description: "最多返回多少条,默认 30。" },
       },
@@ -491,6 +496,7 @@ export default defineApp(async (sdk) => {
         id: item.id,
         name: item.name,
         category: item.category,
+        recipeType: item.recipeType || "visual",
         description: item.description,
         package: item.packageName,
         template: item.templatePath,
@@ -552,6 +558,34 @@ export default defineApp(async (sdk) => {
         .filter(Boolean);
       if (!selected.length) return textResult("没有找到可引用的配方。请先调用 list_recipe_cards。");
       return textResult(buildReferenceMarkdown(selected, { intent: args?.intent }), { items: selected });
+    },
+  });
+
+  await sdk.tools.register({
+    name: "recommend_recipes",
+    description: "用一句任务描述挑选 1-8 个最合适的 Hana 配方,并说明为什么选它、排除了什么。需要做卡片、网页、界面,或系统架构图、数据流、时序图、ER 图时先调用;拿到 id 后再用 get_recipe_card 或 get_recipe_reference。",
+    parameters: {
+      type: "object",
+      properties: {
+        intent: { type: "string", description: "这次要做的东西,例如「微服务订单系统的数据流架构图」「季度复盘数据看板」「深色科技风落地页」。" },
+        limit: { type: "integer", minimum: 1, maximum: 8, description: "返回几个候选,默认 3。" },
+        type: { type: "string", enum: ["visual", "structure", "any"], description: "只看视觉型或结构型配方;any 为不限,默认 any。" },
+        category: { type: "string", description: "限定一个分类,例如「架构与流程」。" },
+        favoritesOnly: { type: "boolean", description: "只在已收藏的配方里挑。" },
+      },
+      required: ["intent"],
+      additionalProperties: false,
+    },
+    sessionPermission: { readOnly: true },
+    execute: async (args) => {
+      const { merged } = await currentItems(store);
+      const result = recommendRecipes(merged.items, args?.intent, {
+        limit: args?.limit,
+        kind: args?.type === "any" ? "" : args?.type,
+        category: args?.category,
+        favoritesOnly: args?.favoritesOnly,
+      });
+      return textResult(formatRecommendation(result), result);
     },
   });
 
