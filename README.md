@@ -12,7 +12,7 @@ Hana v2 扩展 App · `recipe-studio`
 
 ## 安装
 
-1. 打开 Latest Release，下载 `recipe-studio-X.X.X.zip`。
+1. 打开 Latest Release，下载 `app-recipe-studio-X.X.X.zip`。
 2. 在 Hana 的扩展安装入口选择这个 zip，完成本地安装。
 3. 需要「万物转配方」时，从 [hana-recipe-flow](https://github.com/hayou2002/hana-recipe-flow/releases/latest) 下载 `recipe-flow-X.X.X.skill`，在 Hana 的技能安装入口导入。
 4. 从「卡片中心 → 应用」或左侧「配方工坊」打开面板。
