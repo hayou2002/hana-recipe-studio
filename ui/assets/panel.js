@@ -186,6 +186,15 @@ function closeSelectMenu() {
   activeSelectAnchor = null;
 }
 
+function attachQuietScrollbar(element, idleMs = 700) {
+  let timer = 0;
+  element.addEventListener("scroll", () => {
+    element.classList.add("is-scrolling");
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => element.classList.remove("is-scrolling"), idleMs);
+  }, { passive: true });
+}
+
 function placeFloatingMenu(menu, anchor) {
   const rect = anchor.getBoundingClientRect();
   menu.style.width = `${Math.max(220, rect.width)}px`;
@@ -265,6 +274,7 @@ function openChoiceMenu(anchor, options, current, onPick, create = null) {
   const menu = node("div", "rs-select-menu");
   menu.setAttribute("role", "listbox");
   document.body.append(menu);
+  attachQuietScrollbar(menu);
   for (const option of options) {
     renderMenuChoice(menu, option, option === current, async (value) => {
       closeSelectMenu();
@@ -305,7 +315,18 @@ function enhanceSelect(select, options = {}) {
   const label = node("span", "rs-select-label");
   const chevron = document.createElement("span");
   chevron.className = "rs-select-chevron";
-  chevron.textContent = "⌄";
+  chevron.setAttribute("aria-hidden", "true");
+  const chevronIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  chevronIcon.setAttribute("viewBox", "0 0 12 12");
+  chevronIcon.setAttribute("fill", "none");
+  chevronIcon.setAttribute("stroke", "currentColor");
+  chevronIcon.setAttribute("stroke-width", "1.6");
+  chevronIcon.setAttribute("stroke-linecap", "round");
+  chevronIcon.setAttribute("stroke-linejoin", "round");
+  const chevronPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  chevronPath.setAttribute("d", "m3 4.5 3 3 3-3");
+  chevronIcon.append(chevronPath);
+  chevron.append(chevronIcon);
   trigger.append(label, chevron);
   wrap.append(trigger);
   const sync = () => {
@@ -318,6 +339,7 @@ function enhanceSelect(select, options = {}) {
       const menu = node("div", "rs-select-menu");
       menu.setAttribute("role", "listbox");
       document.body.append(menu);
+      attachQuietScrollbar(menu);
       for (const option of select.options) {
         if (option.disabled) continue;
         renderMenuChoice(menu, option.textContent.trim(), option.value === select.value, async () => {
@@ -1438,7 +1460,12 @@ function bindEvents() {
     closeSelectMenu();
   });
   window.addEventListener("resize", closeSelectMenu);
-  document.addEventListener("scroll", closeSelectMenu, true);
+  document.addEventListener("scroll", (event) => {
+    if (!activeSelectMenu) return;
+    const target = event.target;
+    if (target instanceof Node && (activeSelectMenu.contains(target) || activeSelectAnchor?.contains(target))) return;
+    closeSelectMenu();
+  }, true);
   $("refreshBtn").addEventListener("click", () => load(true));
   $("settingsBtn").addEventListener("click", () => {
     const panel = $("settingsPopover");

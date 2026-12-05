@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "recipe-studio",
   "name": "\u914d\u65b9\u5de5\u574a",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "entry": "index.js",
   "description": "\u628a Hana \u914d\u65b9\u5e93\u53d8\u6210\u53ef\u9884\u89c8\u3001\u53ef\u6574\u7406\u3001\u53ef\u6536\u85cf\u3001\u53ef\u5f15\u7528\u7684\u8bbe\u8ba1\u8d44\u4ea7\u9762\u677f\u3002",
   "capabilities": [
